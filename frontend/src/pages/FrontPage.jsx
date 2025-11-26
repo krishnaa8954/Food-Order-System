@@ -2,6 +2,13 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/button';
 import { ArrowRight, ShoppingBag, Clock, Star } from 'lucide-react';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 import heroImage from '../assets/hero-food.jpg';
 
 const FrontPage = () => {
@@ -27,7 +34,7 @@ const FrontPage = () => {
               </span>
             </h1>
             <p className="text-xl text-white/90 mb-8 leading-relaxed">
-              Order from your favorite restaurants and get fresh, hot meals delivered right to your doorstep. 
+              Order from your favorite restaurants and get fresh, hot meals delivered right to your doorstep.
               Browse our menu of pizzas, burgers, drinks, and desserts!
             </p>
 
@@ -103,23 +110,30 @@ const FrontPage = () => {
               ?
             </h2>
             <p className="text-lg text-muted-foreground mb-12">
-              We partner with the best restaurants to bring you a wide variety of cuisines. 
-              From classic pizzas to gourmet burgers, refreshing drinks to delightful desserts — 
+              We partner with the best restaurants to bring you a wide variety of cuisines.
+              From classic pizzas to gourmet burgers, refreshing drinks to delightful desserts —
               we've got something for every craving!
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {['🍕 Pizza', '🍔 Burgers', '🥤 Drinks', '🍰 Desserts'].map((item, index) => (
-                <div
-                  key={item}
-                  className="bg-card rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 animate-scale-in"
-                  style={{ animationDelay: `${index * 0.1}s` }}
-                >
-                  <div className="text-5xl mb-4">{item.split(' ')[0]}</div>
-                  <h3 className="text-xl font-semibold">{item.split(' ')[1]}</h3>
-                </div>
-              ))}
-            </div>
+            <Carousel className="w-full max-w-sm md:max-w-2xl mx-auto">
+              <CarouselContent>
+                {['🍕 Pizza', '🍔 Burgers', '🥤 Drinks', '🍰 Desserts'].map((item, index) => (
+                  <CarouselItem key={item} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="p-1">
+                      <div
+                        className="bg-card rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 h-full flex flex-col items-center justify-center aspect-square border border-border/50"
+                      >
+                        <div className="text-5xl mb-4 animate-float" style={{ animationDelay: `${index * 0.5}s` }}>{item.split(' ')[0]}</div>
+                        <h3 className="text-xl font-semibold">{item.split(' ')[1]}</h3>
+                      </div>
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+
 
             <div className="mt-12">
               <Link to="/menu/pizza">

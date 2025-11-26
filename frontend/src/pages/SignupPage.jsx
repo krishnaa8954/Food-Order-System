@@ -30,21 +30,22 @@ const SignupPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-secondary/10 via-background to-primary/10 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
+    <div className="min-h-screen bg-[url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80')] bg-cover bg-center flex items-center justify-center p-4 relative">
+      <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]"></div>
+      <div className="w-full max-w-md relative z-10">
         <Link
           to="/"
-          className="inline-flex items-center text-sm text-muted-foreground hover:text-foreground mb-8 transition-colors"
+          className="inline-flex items-center text-sm text-white/80 hover:text-white mb-8 transition-colors hover:translate-x-[-4px] duration-300"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Home
         </Link>
 
-        <div className="bg-card rounded-2xl shadow-xl p-8 animate-scale-in">
+        <div className="bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl p-8 animate-scale-in border border-white/20">
           <div className="text-center mb-8">
-            <div className="text-5xl mb-4">🍕</div>
-            <h1 className="text-3xl font-display font-bold mb-2">Create Account</h1>
-            <p className="text-muted-foreground">Join us and start your food journey</p>
+            <div className="text-6xl mb-4 animate-bounce-in">🍕</div>
+            <h1 className="text-3xl font-display font-bold mb-2 text-foreground tracking-tight">Create Account</h1>
+            <p className="text-muted-foreground font-medium">Join us and start your food journey</p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
